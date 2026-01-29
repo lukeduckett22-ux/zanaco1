@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zanaco Customer Network & Outreach</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root { --zanaco-red: #E21E26; --gold: #D4AF37; --dark: #2c3e50; }
+        body { font-family: 'Arial', sans-serif; background: #f9f9f9; padding: 20px; }
+        .viz-container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 20px; box-shadow: 0 15px 35px rgba(0,0,0,0.1); }
+        .header { text-align: center; border-bottom: 2px solid var(--zanaco-red); margin-bottom: 25px; }
+        .stats-banner { display: flex; justify-content: space-around; background: var(--dark); color: white; padding: 20px; border-radius: 10px; margin-bottom: 30px; }
+        .stat-item { text-align: center; }
+        .stat-number { display: block; font-size: 28px; font-weight: bold; color: var(--zanaco-red); }
+        .stat-label { font-size: 12px; text-transform: uppercase; color: #bdc3c7; }
+        .chart-box { height: 400px; position: relative; }
+        .insight-pill { background: #fff5f5; border: 1px solid var(--zanaco-red); padding: 15px; border-radius: 8px; margin-top: 20px; font-style: italic; color: #444; }
+    </style>
+</head>
+<body>
+
+<div class="viz-container">
+    <div class="header">
+        <h2 style="color: var(--dark); margin-bottom: 10px;">The Power of 3.8 Million</h2>
+        <p style="color: var(--text-muted);">Zambia's Largest Banking Network Connectivity Map</p>
+    </div>
+
+    <div class="stats-banner">
+        <div class="stat-item">
+            <span class="stat-number">3.8M+</span>
+            <span class="stat-label">Active Customers</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">25,000+</span>
+            <span class="stat-label">Xpress Agents</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">65%</span>
+            <span class="stat-label">Net Promoter Score</span>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <canvas id="outreachChart"></canvas>
+    </div>
+
+    <div class="insight-pill">
+        <strong>Strategic Insight:</strong> By leveraging 25,000+ Zanaco Xpress agents, we have achieved a "Bank-in-your-Pocket" model that reaches the unbanked more effectively than traditional brick-and-mortar competitors.
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('outreachChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Zanaco Xpress Agents', 'ATMs', 'Branches', 'Digital/Mobile Users'],
+            datasets: [{
+                label: 'Network Strength',
+                data: [25000, 200, 60, 2000000], // Illustrative scale based on report metrics
+                backgroundColor: ['#E21E26', '#333333', '#D4AF37', '#e74c3c'],
+                hoverOffset: 15,
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'right' },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.label + ': ' + context.raw.toLocaleString();
+                        }
+                    }
+                }
+            },
+            cutout: '70%'
+        }
+    });
+</script>
+</body>
+</html>
